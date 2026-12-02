@@ -262,23 +262,39 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostTextToSpeechRequest? Type56 { get; set; }
+        public global::Gradium.BodyVerifyWatermarkPost? Type56 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostTextToSpeechRequestOutputFormat? Type57 { get; set; }
+        public global::Gradium.Segment? Type57 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostSpeechToTextContentType? Type58 { get; set; }
+        public global::Gradium.VerifyResponse? Type58 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostSpeechToTextInputFormat? Type59 { get; set; }
+        public global::System.Collections.Generic.IList<global::Gradium.Segment>? Type59 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Gradium.APIVoiceResponse>? Type60 { get; set; }
+        public global::Gradium.PostTextToSpeechRequest? Type60 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostTextToSpeechRequestOutputFormat? Type61 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostSpeechToTextContentType? Type62 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostSpeechToTextInputFormat? Type63 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::Gradium.APIVoiceResponse>? Type64 { get; set; }
 
         /// <summary>
         ///
@@ -327,6 +343,10 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Gradium.APIVoiceResponse>? ListType11 { get; set; }
+        public global::System.Collections.Generic.List<global::Gradium.Segment>? ListType11 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::Gradium.APIVoiceResponse>? ListType12 { get; set; }
     }
 }
