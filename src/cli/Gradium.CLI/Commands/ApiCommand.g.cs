@@ -21,6 +21,7 @@ internal static partial class ApiCommand
                          command.Subcommands.Add(VoiceEnhanceApiGroupCommand.Create());
                          command.Subcommands.Add(VoiceLocalizationApiGroupCommand.Create());
                          command.Subcommands.Add(VoicesApiGroupCommand.Create());
+                         command.Subcommands.Add(WatermarkApiGroupCommand.Create());
         CustomizeCommand(ref command);
         return command;
     }
