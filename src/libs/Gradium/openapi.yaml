@@ -1270,6 +1270,214 @@
           }
         }
       }
+    },
+    "/voices/match": {
+      "post": {
+        "tags": [
+          "Voices"
+        ],
+        "summary": "Match Voices to a Recording",
+        "description": "The catalog voices that sound closest to a recording, closest first. Only the first 5 seconds of the recording are compared, and only voices of `language` are returned. Nothing is stored and no voice is created.",
+        "operationId": "match_voices_match_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_match_voices_match_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The recording could not be decoded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Voice matching is unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/voices/{voice_uid}/similar": {
+      "get": {
+        "tags": [
+          "Voices"
+        ],
+        "summary": "Get Similar Voices",
+        "description": "The catalog voices that sound closest to a catalog voice, closest first. Only voices of `language` are returned, and the voice itself never is. A catalog voice that has not been indexed yet (a voice added very recently) has no similar voices: an empty list, not an error.",
+        "operationId": "similar_voices_voices__voice_uid__similar_get",
+        "parameters": [
+          {
+            "name": "voice_uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Voice Uid",
+              "example": "vjFyp2BcCyTlUmYb"
+            },
+            "description": "UID of a catalog voice. Your organization's own voices don't have similar voices."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "fr",
+                "de",
+                "es",
+                "pt"
+              ],
+              "title": "Language",
+              "example": "en"
+            },
+            "description": "Only voices of this language: the voice's own for alternatives to it, or another for a similar voice in that language."
+          },
+          {
+            "name": "top_k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 5,
+              "title": "Top K"
+            },
+            "description": "How many voices to return, at most."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not a catalog voice.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Voice matching is unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2560,6 +2768,78 @@
               "end_s": 96.1
             }
           ]
+        }
+      },
+      "VoiceMatch": {
+        "type": "object",
+        "title": "VoiceMatch",
+        "required": [
+          "voice",
+          "similarity"
+        ],
+        "properties": {
+          "voice": {
+            "$ref": "#/components/schemas/APIVoiceResponse"
+          },
+          "similarity": {
+            "type": "number",
+            "title": "Similarity",
+            "description": "Cosine similarity to the recording or voice, from -1 to 1. Use it to order, not as a threshold: the closest few voices are usually about equally close."
+          }
+        }
+      },
+      "MatchResponse": {
+        "type": "object",
+        "title": "MatchResponse",
+        "required": [
+          "matches"
+        ],
+        "properties": {
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoiceMatch"
+            },
+            "title": "Matches",
+            "description": "Closest first."
+          }
+        }
+      },
+      "Body_match_voices_match_post": {
+        "type": "object",
+        "title": "Body_match_voices_match_post",
+        "required": [
+          "audio_file",
+          "language"
+        ],
+        "properties": {
+          "audio_file": {
+            "type": "string",
+            "format": "binary",
+            "title": "Audio File",
+            "description": "The recording: one person speaking, with no music or other voices. Only the first 5 seconds are compared. Any common audio format (wav, mp3, ogg, opus, m4a, webm, flac), read from the filename's extension."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "de",
+              "es",
+              "pt"
+            ],
+            "title": "Language",
+            "example": "en",
+            "description": "Only voices of this language: normally the one spoken in the recording, or another for a similar voice in that language."
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "title": "Top K",
+            "description": "How many voices to return, at most."
+          }
         }
       }
     }
