@@ -278,23 +278,55 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostTextToSpeechRequest? Type60 { get; set; }
+        public global::Gradium.VoiceMatch? Type60 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostTextToSpeechRequestOutputFormat? Type61 { get; set; }
+        public global::Gradium.MatchResponse? Type61 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostSpeechToTextContentType? Type62 { get; set; }
+        public global::System.Collections.Generic.IList<global::Gradium.VoiceMatch>? Type62 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Gradium.PostSpeechToTextInputFormat? Type63 { get; set; }
+        public global::Gradium.BodyMatchVoicesMatchPost? Type63 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Gradium.APIVoiceResponse>? Type64 { get; set; }
+        public global::Gradium.BodyMatchVoicesMatchPostLanguage? Type64 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostTextToSpeechRequest? Type65 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostTextToSpeechRequestOutputFormat? Type66 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostSpeechToTextContentType? Type67 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.PostSpeechToTextInputFormat? Type68 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.SimilarVoicesVoicesVoiceUidSimilarGetLanguage? Type69 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::Gradium.APIVoiceResponse>? Type70 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.MatchVoicesMatchPostResponse? Type71 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Gradium.SimilarVoicesVoicesVoiceUidSimilarGetResponse? Type72 { get; set; }
 
         /// <summary>
         ///
@@ -347,6 +379,10 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Gradium.APIVoiceResponse>? ListType12 { get; set; }
+        public global::System.Collections.Generic.List<global::Gradium.VoiceMatch>? ListType12 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.List<global::Gradium.APIVoiceResponse>? ListType13 { get; set; }
     }
 }

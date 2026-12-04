@@ -35,6 +35,10 @@ namespace Gradium
 
             typeof(global::Gradium.JsonConverters.LocalizeConfigGenderNullableJsonConverter),
 
+            typeof(global::Gradium.JsonConverters.BodyMatchVoicesMatchPostLanguageJsonConverter),
+
+            typeof(global::Gradium.JsonConverters.BodyMatchVoicesMatchPostLanguageNullableJsonConverter),
+
             typeof(global::Gradium.JsonConverters.PostTextToSpeechRequestOutputFormatJsonConverter),
 
             typeof(global::Gradium.JsonConverters.PostTextToSpeechRequestOutputFormatNullableJsonConverter),
@@ -46,6 +50,10 @@ namespace Gradium
             typeof(global::Gradium.JsonConverters.PostSpeechToTextInputFormatJsonConverter),
 
             typeof(global::Gradium.JsonConverters.PostSpeechToTextInputFormatNullableJsonConverter),
+
+            typeof(global::Gradium.JsonConverters.SimilarVoicesVoicesVoiceUidSimilarGetLanguageJsonConverter),
+
+            typeof(global::Gradium.JsonConverters.SimilarVoicesVoicesVoiceUidSimilarGetLanguageNullableJsonConverter),
 
             typeof(global::Gradium.JsonConverters.AnyOfJsonConverter<string, int?>),
 
@@ -117,11 +125,19 @@ namespace Gradium
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.Segment))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.VerifyResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Gradium.Segment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.VoiceMatch))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.MatchResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Gradium.VoiceMatch>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.BodyMatchVoicesMatchPost))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.BodyMatchVoicesMatchPostLanguage), TypeInfoPropertyName = "BodyMatchVoicesMatchPostLanguage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.PostTextToSpeechRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.PostTextToSpeechRequestOutputFormat), TypeInfoPropertyName = "PostTextToSpeechRequestOutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.PostSpeechToTextContentType), TypeInfoPropertyName = "PostSpeechToTextContentType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.PostSpeechToTextInputFormat), TypeInfoPropertyName = "PostSpeechToTextInputFormat2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.SimilarVoicesVoicesVoiceUidSimilarGetLanguage), TypeInfoPropertyName = "SimilarVoicesVoicesVoiceUidSimilarGetLanguage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Gradium.APIVoiceResponse>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.MatchVoicesMatchPostResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Gradium.SimilarVoicesVoicesVoiceUidSimilarGetResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.ExportedTag>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.ValidationError>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.PronunciationRuleCreate>))]
@@ -133,6 +149,7 @@ namespace Gradium
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<string>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.Segment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.VoiceMatch>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Gradium.APIVoiceResponse>))]
     public sealed partial class SourceGenerationContext : global::System.Text.Json.Serialization.JsonSerializerContext
     {
