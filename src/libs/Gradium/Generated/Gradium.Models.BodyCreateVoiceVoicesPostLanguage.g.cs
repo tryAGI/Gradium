@@ -11,6 +11,10 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
+        Ar,
+        /// <summary>
+        ///
+        /// </summary>
         De,
         /// <summary>
         ///
@@ -23,11 +27,47 @@ namespace Gradium
         /// <summary>
         ///
         /// </summary>
+        Fi,
+        /// <summary>
+        ///
+        /// </summary>
         Fr,
         /// <summary>
         ///
         /// </summary>
+        Hi,
+        /// <summary>
+        ///
+        /// </summary>
+        It,
+        /// <summary>
+        ///
+        /// </summary>
+        Ja,
+        /// <summary>
+        ///
+        /// </summary>
+        Ko,
+        /// <summary>
+        ///
+        /// </summary>
+        Nl,
+        /// <summary>
+        ///
+        /// </summary>
+        No,
+        /// <summary>
+        ///
+        /// </summary>
+        Pl,
+        /// <summary>
+        ///
+        /// </summary>
         Pt,
+        /// <summary>
+        ///
+        /// </summary>
+        Sv,
     }
 
     /// <summary>
@@ -42,11 +82,21 @@ namespace Gradium
         {
             return value switch
             {
+                BodyCreateVoiceVoicesPostLanguage.Ar => "ar",
                 BodyCreateVoiceVoicesPostLanguage.De => "de",
                 BodyCreateVoiceVoicesPostLanguage.En => "en",
                 BodyCreateVoiceVoicesPostLanguage.Es => "es",
+                BodyCreateVoiceVoicesPostLanguage.Fi => "fi",
                 BodyCreateVoiceVoicesPostLanguage.Fr => "fr",
+                BodyCreateVoiceVoicesPostLanguage.Hi => "hi",
+                BodyCreateVoiceVoicesPostLanguage.It => "it",
+                BodyCreateVoiceVoicesPostLanguage.Ja => "ja",
+                BodyCreateVoiceVoicesPostLanguage.Ko => "ko",
+                BodyCreateVoiceVoicesPostLanguage.Nl => "nl",
+                BodyCreateVoiceVoicesPostLanguage.No => "no",
+                BodyCreateVoiceVoicesPostLanguage.Pl => "pl",
                 BodyCreateVoiceVoicesPostLanguage.Pt => "pt",
+                BodyCreateVoiceVoicesPostLanguage.Sv => "sv",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -57,11 +107,21 @@ namespace Gradium
         {
             return value switch
             {
+                "ar" => BodyCreateVoiceVoicesPostLanguage.Ar,
                 "de" => BodyCreateVoiceVoicesPostLanguage.De,
                 "en" => BodyCreateVoiceVoicesPostLanguage.En,
                 "es" => BodyCreateVoiceVoicesPostLanguage.Es,
+                "fi" => BodyCreateVoiceVoicesPostLanguage.Fi,
                 "fr" => BodyCreateVoiceVoicesPostLanguage.Fr,
+                "hi" => BodyCreateVoiceVoicesPostLanguage.Hi,
+                "it" => BodyCreateVoiceVoicesPostLanguage.It,
+                "ja" => BodyCreateVoiceVoicesPostLanguage.Ja,
+                "ko" => BodyCreateVoiceVoicesPostLanguage.Ko,
+                "nl" => BodyCreateVoiceVoicesPostLanguage.Nl,
+                "no" => BodyCreateVoiceVoicesPostLanguage.No,
+                "pl" => BodyCreateVoiceVoicesPostLanguage.Pl,
                 "pt" => BodyCreateVoiceVoicesPostLanguage.Pt,
+                "sv" => BodyCreateVoiceVoicesPostLanguage.Sv,
                 _ => null,
             };
         }
