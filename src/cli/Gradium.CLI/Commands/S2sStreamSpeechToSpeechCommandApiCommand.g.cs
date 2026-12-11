@@ -14,7 +14,7 @@ internal static partial class S2sStreamSpeechToSpeechCommandApiCommand
     public static Command Create(string? commandName = null)
     {
         var command = new Command(commandName ?? @"stream-speech-to-speech", @"S2S WebSocket Stream
-Connect to this endpoint via WebSocket for real-time speech-to-speech: incoming audio is transcribed, optionally translated, and re-synthesized into speech.
+Connect to this endpoint via WebSocket for real-time speech-to-speech: incoming audio is transcribed, translated, and re-synthesized into speech.
 
 **Connection URL:**
 
@@ -32,7 +32,7 @@ Include your API key in the WebSocket connection header:
 
 | Direction | Message Type | Example |
 |-----------|-------------|---------|
-| 🔵⬆️ Client→Server | Setup (first) | `{""type"": ""setup"", ""model_name"": ""default"", ""input_format"": ""pcm"", ""output_format"": ""pcm"", ""voice_id"": ""Bla6SbVMczYnOhfK""}` |
+| 🔵⬆️ Client→Server | Setup (first) | `{""type"": ""setup"", ""model_name"": ""default"", ""input_format"": ""pcm"", ""output_format"": ""pcm"", ""voice_id"": ""Bla6SbVMczYnOhfK"", ""json_config"": {""target_language"": ""en""}}` |
 | 🟢⬇️ Server→Client | Ready | `{""type"": ""ready"", ""request_id"": ""uuid"", ""sample_rate"": 48000}` |
 | 🔵⬆️ Client→Server | Audio | `{""type"": ""audio"", ""audio"": ""base64...""}` |
 | 🟢⬇️ Server→Client | Text (stream) | `{""type"": ""text"", ""text"": ""Hello world"", ""start_s"": 0.5, ""stop_s"": 1.2}` |
@@ -56,7 +56,8 @@ Include your API key in the WebSocket connection header:
   ""model_name"": ""default"",
   ""input_format"": ""pcm"",
   ""output_format"": ""pcm"",
-  ""voice_id"": ""Bla6SbVMczYnOhfK""
+  ""voice_id"": ""Bla6SbVMczYnOhfK"",
+  ""json_config"": {""target_language"": ""en""}
 }
 ```
 
@@ -68,7 +69,7 @@ Include your API key in the WebSocket connection header:
 - `input_format` (string, optional): Input audio format (default: ""wav""). One of ""pcm"", ""pcm_8000"", ""pcm_16000"", ""pcm_22050"", ""pcm_24000"", ""pcm_44100"", ""pcm_48000"", ""wav"", ""opus"", ""ulaw_8000"", ""mulaw_8000"", ""alaw_8000"".
 - `output_format` (string, optional): Output audio format (default: ""wav""). One of ""wav"", ""pcm"", ""opus"", ""ulaw_8000"", ""mulaw_8000"", ""alaw_8000"", ""pcm_8000"", ""pcm_16000"", ""pcm_22050"", ""pcm_24000"", ""pcm_44100"", ""pcm_48000"".
 - `voice_id` (string, optional): Voice ID from the library used for the synthesized output
-- `json_config` (object or string, optional): Advanced options. Set `target_language` to translate the speech (e.g. `{""target_language"": ""en""}`); omit it to keep the original language.
+- `json_config` (object or string, required): Advanced options. Set `target_language` to translate the speech (e.g. `{""target_language"": ""en""}`); it is required.
 
 **Important:** This must be the very first message sent after connection. The server will close the connection if any other message is sent first.
 
@@ -203,7 +204,8 @@ When errors occur, the server sends an error message as JSON before closing the 
 ```
 
 **Common Error Codes:**
-- `1008`: Policy Violation (e.g., invalid API key, missing setup message, invalid audio format)
+- `1002`: Protocol error (e.g., missing setup message)
+- `1008`: Policy Violation (e.g., invalid API key)
 - `1011`: Internal Server Error (unexpected server-side error)
 ");
 

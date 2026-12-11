@@ -74,7 +74,7 @@ namespace Gradium
         /// - `text` (string, required): The text to be converted to speech<br/>
         /// - `voice_id` (string, required): Voice ID from the library (e.g.,<br/>
         ///   "Bla6SbVMczYnOhfK") or a custom voice ID<br/>
-        /// - `output_format` (string, required): Audio format - "wav", "pcm", or "opus"<br/>
+        /// - `output_format` (string, optional, default "wav"): Audio format - "wav", "pcm", or "opus"<br/>
         ///   (ogg wrapped opus data).<br/>
         /// - `json_config` (string, optional): Additional configuration in JSON string format (e.g., `{"padding_bonus": -1.2}`)<br/>
         /// - `model_name` (string, optional): The TTS model to use (default: "default")<br/>
@@ -98,21 +98,12 @@ namespace Gradium
         /// body closing signals that synthesis is complete.<br/>
         /// ## Error Handling<br/>
         /// If the request fails before the response stream has started, the server<br/>
-        /// responds with `HTTP 500` and a plain-text body. Two body shapes occur:<br/>
-        /// - **Upstream errors** (with a numeric code) such as authentication<br/>
-        ///   failures or worker-level rejections:<br/>
-        ///   ```<br/>
-        ///   error from server &lt;code&gt;: &lt;reason&gt;<br/>
-        ///   ```<br/>
-        ///   For example, a revoked or expired API key returns<br/>
-        ///   `error from server 1008: API key is revoked or expired`.<br/>
-        /// - **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed<br/>
-        ///   request body) come back as raw error strings without the `error from<br/>
-        ///   server` prefix.<br/>
-        /// In both cases the body is plain text (not JSON). Errors that occur<br/>
-        /// after the response stream has started (when `only_audio` is `false`)<br/>
-        /// are surfaced as `{"type": "error", ...}` JSON messages within the<br/>
-        /// stream rather than as a different HTTP status.<br/>
+        /// responds with a 4xx or 5xx status and a JSON body `{"detail": "&lt;reason&gt;"}`.<br/>
+        /// For example, a revoked or expired API key returns `HTTP 401` with<br/>
+        /// `{"detail": "API key is revoked or expired"}`.<br/>
+        /// Errors that occur after the response stream has started (when<br/>
+        /// `only_audio` is `false`) end the stream early, without a final<br/>
+        /// `end_of_stream` message.<br/>
         /// ---<br/>
         /// ## When to Use POST vs WebSocket<br/>
         /// The POST endpoint is ideal for simple, text-to-speech generations.<br/>
@@ -187,7 +178,7 @@ namespace Gradium
         /// - `text` (string, required): The text to be converted to speech<br/>
         /// - `voice_id` (string, required): Voice ID from the library (e.g.,<br/>
         ///   "Bla6SbVMczYnOhfK") or a custom voice ID<br/>
-        /// - `output_format` (string, required): Audio format - "wav", "pcm", or "opus"<br/>
+        /// - `output_format` (string, optional, default "wav"): Audio format - "wav", "pcm", or "opus"<br/>
         ///   (ogg wrapped opus data).<br/>
         /// - `json_config` (string, optional): Additional configuration in JSON string format (e.g., `{"padding_bonus": -1.2}`)<br/>
         /// - `model_name` (string, optional): The TTS model to use (default: "default")<br/>
@@ -211,21 +202,12 @@ namespace Gradium
         /// body closing signals that synthesis is complete.<br/>
         /// ## Error Handling<br/>
         /// If the request fails before the response stream has started, the server<br/>
-        /// responds with `HTTP 500` and a plain-text body. Two body shapes occur:<br/>
-        /// - **Upstream errors** (with a numeric code) such as authentication<br/>
-        ///   failures or worker-level rejections:<br/>
-        ///   ```<br/>
-        ///   error from server &lt;code&gt;: &lt;reason&gt;<br/>
-        ///   ```<br/>
-        ///   For example, a revoked or expired API key returns<br/>
-        ///   `error from server 1008: API key is revoked or expired`.<br/>
-        /// - **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed<br/>
-        ///   request body) come back as raw error strings without the `error from<br/>
-        ///   server` prefix.<br/>
-        /// In both cases the body is plain text (not JSON). Errors that occur<br/>
-        /// after the response stream has started (when `only_audio` is `false`)<br/>
-        /// are surfaced as `{"type": "error", ...}` JSON messages within the<br/>
-        /// stream rather than as a different HTTP status.<br/>
+        /// responds with a 4xx or 5xx status and a JSON body `{"detail": "&lt;reason&gt;"}`.<br/>
+        /// For example, a revoked or expired API key returns `HTTP 401` with<br/>
+        /// `{"detail": "API key is revoked or expired"}`.<br/>
+        /// Errors that occur after the response stream has started (when<br/>
+        /// `only_audio` is `false`) end the stream early, without a final<br/>
+        /// `end_of_stream` message.<br/>
         /// ---<br/>
         /// ## When to Use POST vs WebSocket<br/>
         /// The POST endpoint is ideal for simple, text-to-speech generations.<br/>
@@ -515,32 +497,32 @@ namespace Gradium
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
                             //
-                            if ((int)__response.StatusCode == 500)
+                            if ((int)__response.StatusCode >= 400 && (int)__response.StatusCode <= 499)
                             {
-                                string? __content_500 = null;
-                                global::System.Exception? __exception_500 = null;
+                                string? __content_4XX = null;
+                                global::System.Exception? __exception_4XX = null;
                                 try
                                 {
                                     if (__effectiveReadResponseAsString)
                                     {
-                                        __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __content_4XX = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
                                     }
                                     else
                                     {
-                                        __content_500 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __content_4XX = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
                                     }
                                 }
                                 catch (global::System.Exception __ex)
                                 {
-                                    __exception_500 = __ex;
+                                    __exception_4XX = __ex;
                                 }
 
 
                                 throw global::Gradium.ApiException.Create(
                                     statusCode: __response.StatusCode,
-                                    message: __content_500 is { Length: > 0 } ? __content_500 : __response.ReasonPhrase ?? string.Empty,
-                                    innerException: __exception_500,
-                                    responseBody: __content_500,
+                                    message: __content_4XX is { Length: > 0 } ? __content_4XX : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_4XX,
+                                    responseBody: __content_4XX,
                                     responseHeaders: global::System.Linq.Enumerable.ToDictionary(
                                         __response.Headers,
                                         h => h.Key,
@@ -664,7 +646,7 @@ namespace Gradium
         /// - `text` (string, required): The text to be converted to speech<br/>
         /// - `voice_id` (string, required): Voice ID from the library (e.g.,<br/>
         ///   "Bla6SbVMczYnOhfK") or a custom voice ID<br/>
-        /// - `output_format` (string, required): Audio format - "wav", "pcm", or "opus"<br/>
+        /// - `output_format` (string, optional, default "wav"): Audio format - "wav", "pcm", or "opus"<br/>
         ///   (ogg wrapped opus data).<br/>
         /// - `json_config` (string, optional): Additional configuration in JSON string format (e.g., `{"padding_bonus": -1.2}`)<br/>
         /// - `model_name` (string, optional): The TTS model to use (default: "default")<br/>
@@ -688,21 +670,12 @@ namespace Gradium
         /// body closing signals that synthesis is complete.<br/>
         /// ## Error Handling<br/>
         /// If the request fails before the response stream has started, the server<br/>
-        /// responds with `HTTP 500` and a plain-text body. Two body shapes occur:<br/>
-        /// - **Upstream errors** (with a numeric code) such as authentication<br/>
-        ///   failures or worker-level rejections:<br/>
-        ///   ```<br/>
-        ///   error from server &lt;code&gt;: &lt;reason&gt;<br/>
-        ///   ```<br/>
-        ///   For example, a revoked or expired API key returns<br/>
-        ///   `error from server 1008: API key is revoked or expired`.<br/>
-        /// - **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed<br/>
-        ///   request body) come back as raw error strings without the `error from<br/>
-        ///   server` prefix.<br/>
-        /// In both cases the body is plain text (not JSON). Errors that occur<br/>
-        /// after the response stream has started (when `only_audio` is `false`)<br/>
-        /// are surfaced as `{"type": "error", ...}` JSON messages within the<br/>
-        /// stream rather than as a different HTTP status.<br/>
+        /// responds with a 4xx or 5xx status and a JSON body `{"detail": "&lt;reason&gt;"}`.<br/>
+        /// For example, a revoked or expired API key returns `HTTP 401` with<br/>
+        /// `{"detail": "API key is revoked or expired"}`.<br/>
+        /// Errors that occur after the response stream has started (when<br/>
+        /// `only_audio` is `false`) end the stream early, without a final<br/>
+        /// `end_of_stream` message.<br/>
         /// ---<br/>
         /// ## When to Use POST vs WebSocket<br/>
         /// The POST endpoint is ideal for simple, text-to-speech generations.<br/>
@@ -733,7 +706,7 @@ namespace Gradium
         public async global::System.Threading.Tasks.Task PostTextToSpeechAsync(
             string text,
             string voiceId,
-            global::Gradium.PostTextToSpeechRequestOutputFormat outputFormat,
+            global::Gradium.PostTextToSpeechRequestOutputFormat? outputFormat = default,
             bool? onlyAudio = default,
             global::Gradium.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)

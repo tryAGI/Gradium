@@ -34,7 +34,7 @@ namespace Gradium
         /// The input audio format is selected from the `Content-Type` header:<br/>
         /// | Content-Type | Audio Format |<br/>
         /// |--------------|--------------|<br/>
-        /// | `audio/wav` (default if header is missing) | WAV (PCM data, 16/24/32-bit) |<br/>
+        /// | `audio/wav` | WAV (PCM data, 16/24/32-bit) |<br/>
         /// | `audio/pcm` | Raw PCM, 24 kHz, 16-bit signed little-endian, mono |<br/>
         /// | `audio/ogg` or `audio/opus` | Ogg-wrapped Opus |<br/>
         /// **Query Parameters:**<br/>
@@ -63,16 +63,10 @@ namespace Gradium
         /// ```<br/>
         /// - `stop_s` (float): End time of the previous `text` segment in seconds.<br/>
         /// - `stream_id` (integer): Stream identifier.<br/>
-        /// ### `error` — server-side error<br/>
-        /// ```json<br/>
-        /// {"type": "error", "message": "Error description"}<br/>
-        /// ```<br/>
-        /// If the transcription pipeline fails, the server emits an `error` message and<br/>
-        /// stops the stream.<br/>
         /// ---<br/>
         /// ## Reading the Stream<br/>
         /// The response is streamed: read the body line-by-line and parse each line as<br/>
-        /// JSON. The body closes when transcription is complete.<br/>
+        /// JSON. A final `end_of_stream` message confirms that transcription is complete.<br/>
         /// ```python<br/>
         /// import json<br/>
         /// import requests<br/>
@@ -90,37 +84,28 @@ namespace Gradium
         /// ) as resp:<br/>
         ///     resp.raise_for_status()<br/>
         ///     transcript = []<br/>
+        ///     completed = False<br/>
         ///     for line in resp.iter_lines(decode_unicode=True):<br/>
         ///         if not line:<br/>
         ///             continue<br/>
         ///         msg = json.loads(line)<br/>
         ///         if msg["type"] == "text":<br/>
         ///             transcript.append(msg["text"])<br/>
-        ///         elif msg["type"] == "error":<br/>
-        ///             raise RuntimeError(msg["message"])<br/>
+        ///         elif msg["type"] == "end_of_stream":<br/>
+        ///             completed = True<br/>
+        ///             break<br/>
+        ///     if not completed:<br/>
+        ///         raise RuntimeError("Transcription stream ended before end_of_stream")<br/>
         /// print(" ".join(transcript))<br/>
         /// ```<br/>
         /// ---<br/>
         /// ## Error Handling<br/>
         /// If the request fails before the response stream has started, the server<br/>
-        /// responds with `HTTP 500` and a plain-text body. Two body shapes occur:<br/>
-        /// - **Upstream errors** (with a numeric code) such as authentication<br/>
-        ///   failures or worker-level rejections:<br/>
-        ///   ```<br/>
-        ///   error from server &lt;code&gt;: &lt;reason&gt;<br/>
-        ///   ```<br/>
-        ///   For example, a revoked or expired API key returns<br/>
-        ///   `error from server 1008: API key is revoked or expired`.<br/>
-        /// - **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed<br/>
-        ///   request body) come back as raw error strings without the `error from<br/>
-        ///   server` prefix:<br/>
-        ///   ```<br/>
-        ///   unsupported content type for SST 'audio/mpeg'<br/>
-        ///   ```<br/>
-        /// In both cases the body is plain text (not JSON). Errors that occur<br/>
-        /// after the NDJSON stream has started are surfaced as<br/>
-        /// `{"type": "error", "message": "..."}` lines within the stream rather<br/>
-        /// than as a different HTTP status.<br/>
+        /// responds with a 4xx or 5xx status and a JSON body `{"detail": "&lt;reason&gt;"}`.<br/>
+        /// For example, a revoked or expired API key returns `HTTP 401` with<br/>
+        /// `{"detail": "API key is revoked or expired"}`.<br/>
+        /// Errors that occur after the NDJSON stream has started end the stream<br/>
+        /// early, without a final `end_of_stream` message.<br/>
         /// ---<br/>
         /// ## When to Use POST vs WebSocket<br/>
         /// The POST endpoint is ideal for one-shot transcription of complete audio<br/>

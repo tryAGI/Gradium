@@ -212,7 +212,8 @@ namespace Gradium
         /// }<br/>
         /// ```<br/>
         /// **Common Error Codes:**<br/>
-        /// - `1008`: Policy Violation (e.g., invalid API key, missing setup message, invalid audio format)<br/>
+        /// - `1002`: Protocol error (e.g., missing setup message)<br/>
+        /// - `1008`: Policy Violation (e.g., invalid API key)<br/>
         /// - `1011`: Internal Server Error (unexpected server-side error)<br/>
         /// ---<br/>
         /// ## Best Practices for STT<br/>
@@ -443,7 +444,8 @@ namespace Gradium
         /// }<br/>
         /// ```<br/>
         /// **Common Error Codes:**<br/>
-        /// - `1008`: Policy Violation (e.g., invalid API key, missing setup message, invalid audio format)<br/>
+        /// - `1002`: Protocol error (e.g., missing setup message)<br/>
+        /// - `1008`: Policy Violation (e.g., invalid API key)<br/>
         /// - `1011`: Internal Server Error (unexpected server-side error)<br/>
         /// ---<br/>
         /// ## Best Practices for STT<br/>

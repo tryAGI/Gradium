@@ -65,7 +65,7 @@ internal static partial class VoicesUpdateVoiceVoicesVoiceUidPutCommandApiComman
           Hidden = true,
       };
 
-                    private static string FormatResponse(ParseResult parseResult, global::Gradium.VoiceResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
+                    private static string FormatResponse(ParseResult parseResult, global::Gradium.APIVoiceResponse value, global::System.Text.Json.Serialization.JsonSerializerContext context, bool truncateLongStrings)
                     {
                         string? text = null;
                         CustomizeResponseText(parseResult, value, ref text);
@@ -81,7 +81,7 @@ internal static partial class VoicesUpdateVoiceVoicesVoiceUidPutCommandApiComman
                         return CliRuntime.FormatHumanReadable(value, context, truncateLongStrings, hints);
                     }
 
-                    static partial void CustomizeResponseText(ParseResult parseResult, global::Gradium.VoiceResponse value, ref string? text);
+                    static partial void CustomizeResponseText(ParseResult parseResult, global::Gradium.APIVoiceResponse value, ref string? text);
                     static partial void CustomizeResponseFormatHints(Dictionary<string, CliFormatHint> hints);
 
 
@@ -144,12 +144,20 @@ Update a voice by its UID.");
                                     cancellationToken: cancellationToken).ConfigureAwait(false);
 
 
+                                if (!await CliRuntime.TryWriteOutputDirectoryAsync(
+                                        parseResult,
+                                        response,
+                                        global::Gradium.SourceGenerationContext.Default,
+                                        @"Tags",
+                                        cancellationToken).ConfigureAwait(false))
+                                {
                                 await CliRuntime.WriteResponseAsync(
                                     parseResult,
                                     response,
                                     global::Gradium.SourceGenerationContext.Default,
                                     FormatResponse,
                                     cancellationToken).ConfigureAwait(false);
+                                }
             }, cancellationToken).ConfigureAwait(false));
         CustomizeCommand(ref command);
         return command;

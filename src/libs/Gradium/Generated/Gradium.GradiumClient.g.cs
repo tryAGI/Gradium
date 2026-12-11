@@ -6,7 +6,7 @@ namespace Gradium
     /// <summary>
     /// This documentation covers the Gradium API.<br/>
     /// This API exposes our Text-To-Speech and Speech-To-Text models, which offers low-latency, high-quality &amp; natural sounding output and best in class accuracy.  <br/>
-    /// For issues, questions, or feature requests, please contact us at support@gradium.ai<br/>
+    /// For issues, questions, or feature requests, please [contact support](https://gradium.ai/contact?subject=Technical%20support).<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>
