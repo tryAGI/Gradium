@@ -62,7 +62,7 @@ Include your API key in the WebSocket connection header:
 **Fields:**
 - `type` (string, required): Must be ""setup""
 - `model_name` (string, optional): The TTS model to use (default: ""default"")
-- `voice_id` (string, required): Voice ID from the library (e.g., ""Bla6SbVMczYnOhfK"" for Marlowe's voice) or custom voice ID
+- `voice_id` (string, recommended): Voice ID from the library (e.g., ""Bla6SbVMczYnOhfK"" for Marlowe's voice) or custom voice ID
 - `output_format` (string, optional): Audio format (default: ""wav""). One of ""wav"", ""pcm"", ""opus"", ""ulaw_8000"", ""mulaw_8000"", ""alaw_8000"", ""pcm_8000"", ""pcm_16000"", ""pcm_22050"", ""pcm_24000"", ""pcm_44100"", ""pcm_48000"".
 
 **Important:** This must be the very first message sent after connection. The server will close the connection if any other message is sent first.
@@ -206,7 +206,8 @@ When errors occur, the server sends an error message as JSON before closing the 
 ```
 
 **Common Error Codes:**
-- `1008`: Policy Violation (e.g., invalid API key, missing setup message)
+- `1002`: Protocol error (e.g., missing setup message)
+- `1008`: Policy Violation (e.g., invalid API key)
 - `1011`: Internal Server Error (unexpected server-side error)
 
 ---

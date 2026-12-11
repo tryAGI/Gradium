@@ -21,11 +21,10 @@ internal static partial class TtsPostTextToSpeechCommandApiCommand
         Required = true,
     };
 
-    private static Option<global::Gradium.PostTextToSpeechRequestOutputFormat> OutputFormat { get; } = new(
+    private static Option<global::Gradium.PostTextToSpeechRequestOutputFormat?> OutputFormat { get; } = new(
         name: @"--output-format")
     {
         Description = @"Audio output format",
-        Required = true,
     };
 
     private static Option<bool?> OnlyAudio { get; } = CliRuntime.CreateNullableBoolOption(
@@ -100,7 +99,7 @@ curl -L -X POST https://api.gradium.ai/api/speech/tts \
 - `text` (string, required): The text to be converted to speech
 - `voice_id` (string, required): Voice ID from the library (e.g.,
   ""Bla6SbVMczYnOhfK"") or a custom voice ID
-- `output_format` (string, required): Audio format - ""wav"", ""pcm"", or ""opus""
+- `output_format` (string, optional, default ""wav""): Audio format - ""wav"", ""pcm"", or ""opus""
   (ogg wrapped opus data).
 - `json_config` (string, optional): Additional configuration in JSON string format (e.g., `{""padding_bonus"": -1.2}`)
 - `model_name` (string, optional): The TTS model to use (default: ""default"")
@@ -134,26 +133,13 @@ body closing signals that synthesis is complete.
 ## Error Handling
 
 If the request fails before the response stream has started, the server
-responds with `HTTP 500` and a plain-text body. Two body shapes occur:
+responds with a 4xx or 5xx status and a JSON body `{""detail"": ""&lt;reason&gt;""}`.
+For example, a revoked or expired API key returns `HTTP 401` with
+`{""detail"": ""API key is revoked or expired""}`.
 
-- **Upstream errors** (with a numeric code) such as authentication
-  failures or worker-level rejections:
-
-  ```
-  error from server &lt;code&gt;: &lt;reason&gt;
-  ```
-
-  For example, a revoked or expired API key returns
-  `error from server 1008: API key is revoked or expired`.
-
-- **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed
-  request body) come back as raw error strings without the `error from
-  server` prefix.
-
-In both cases the body is plain text (not JSON). Errors that occur
-after the response stream has started (when `only_audio` is `false`)
-are surfaced as `{""type"": ""error"", ...}` JSON messages within the
-stream rather than as a different HTTP status.
+Errors that occur after the response stream has started (when
+`only_audio` is `false`) end the stream early, without a final
+`end_of_stream` message.
 
 ---
 
@@ -201,7 +187,7 @@ is more suitable.
                             cancellationToken).ConfigureAwait(false);
                         var text = parseResult.GetRequiredValue(Text);
                         var voiceId = parseResult.GetRequiredValue(VoiceId);
-                        var outputFormat = parseResult.GetRequiredValue(OutputFormat);
+                        var outputFormat = CliRuntime.WasSpecified(parseResult, OutputFormat) ? parseResult.GetValue(OutputFormat) : (__requestBase is { } __OutputFormatBaseValue ? __OutputFormatBaseValue.OutputFormat : default);
                         var onlyAudio = CliRuntime.WasSpecified(parseResult, OnlyAudio) ? parseResult.GetValue(OnlyAudio) : (__requestBase is { } __OnlyAudioBaseValue ? __OnlyAudioBaseValue.OnlyAudio : default);
                 using var client = await CliRuntime.CreateClientAsync(parseResult, cancellationToken).ConfigureAwait(false);
 

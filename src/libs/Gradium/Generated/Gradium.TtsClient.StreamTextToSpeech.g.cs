@@ -72,7 +72,7 @@ namespace Gradium
         /// **Fields:**<br/>
         /// - `type` (string, required): Must be "setup"<br/>
         /// - `model_name` (string, optional): The TTS model to use (default: "default")<br/>
-        /// - `voice_id` (string, required): Voice ID from the library (e.g., "Bla6SbVMczYnOhfK" for Marlowe's voice) or custom voice ID<br/>
+        /// - `voice_id` (string, recommended): Voice ID from the library (e.g., "Bla6SbVMczYnOhfK" for Marlowe's voice) or custom voice ID<br/>
         /// - `output_format` (string, optional): Audio format (default: "wav"). One of "wav", "pcm", "opus", "ulaw_8000", "mulaw_8000", "alaw_8000", "pcm_8000", "pcm_16000", "pcm_22050", "pcm_24000", "pcm_44100", "pcm_48000".<br/>
         /// **Important:** This must be the very first message sent after connection. The server will close the connection if any other message is sent first.<br/>
         /// ---<br/>
@@ -176,7 +176,8 @@ namespace Gradium
         /// }<br/>
         /// ```<br/>
         /// **Common Error Codes:**<br/>
-        /// - `1008`: Policy Violation (e.g., invalid API key, missing setup message)<br/>
+        /// - `1002`: Protocol error (e.g., missing setup message)<br/>
+        /// - `1008`: Policy Violation (e.g., invalid API key)<br/>
         /// - `1011`: Internal Server Error (unexpected server-side error)<br/>
         /// ---<br/>
         /// ## Best Practices<br/>
@@ -247,7 +248,7 @@ namespace Gradium
         /// **Fields:**<br/>
         /// - `type` (string, required): Must be "setup"<br/>
         /// - `model_name` (string, optional): The TTS model to use (default: "default")<br/>
-        /// - `voice_id` (string, required): Voice ID from the library (e.g., "Bla6SbVMczYnOhfK" for Marlowe's voice) or custom voice ID<br/>
+        /// - `voice_id` (string, recommended): Voice ID from the library (e.g., "Bla6SbVMczYnOhfK" for Marlowe's voice) or custom voice ID<br/>
         /// - `output_format` (string, optional): Audio format (default: "wav"). One of "wav", "pcm", "opus", "ulaw_8000", "mulaw_8000", "alaw_8000", "pcm_8000", "pcm_16000", "pcm_22050", "pcm_24000", "pcm_44100", "pcm_48000".<br/>
         /// **Important:** This must be the very first message sent after connection. The server will close the connection if any other message is sent first.<br/>
         /// ---<br/>
@@ -351,7 +352,8 @@ namespace Gradium
         /// }<br/>
         /// ```<br/>
         /// **Common Error Codes:**<br/>
-        /// - `1008`: Policy Violation (e.g., invalid API key, missing setup message)<br/>
+        /// - `1002`: Protocol error (e.g., missing setup message)<br/>
+        /// - `1008`: Policy Violation (e.g., invalid API key)<br/>
         /// - `1011`: Internal Server Error (unexpected server-side error)<br/>
         /// ---<br/>
         /// ## Best Practices<br/>

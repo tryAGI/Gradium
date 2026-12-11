@@ -27,8 +27,7 @@ namespace Gradium
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("output_format")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Gradium.JsonConverters.PostTextToSpeechRequestOutputFormatJsonConverter))]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::Gradium.PostTextToSpeechRequestOutputFormat OutputFormat { get; set; }
+        public global::Gradium.PostTextToSpeechRequestOutputFormat? OutputFormat { get; set; }
 
         /// <summary>
         /// When true, returns raw audio bytes instead of JSON
@@ -63,7 +62,7 @@ namespace Gradium
         public PostTextToSpeechRequest(
             string text,
             string voiceId,
-            global::Gradium.PostTextToSpeechRequestOutputFormat outputFormat,
+            global::Gradium.PostTextToSpeechRequestOutputFormat? outputFormat,
             bool? onlyAudio)
         {
             this.Text = text ?? throw new global::System.ArgumentNullException(nameof(text));

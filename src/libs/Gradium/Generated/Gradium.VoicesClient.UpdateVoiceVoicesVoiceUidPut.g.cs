@@ -52,7 +52,7 @@ namespace Gradium
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Gradium.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Gradium.VoiceResponse> UpdateVoiceVoicesVoiceUidPutAsync(
+        public async global::System.Threading.Tasks.Task<global::Gradium.APIVoiceResponse> UpdateVoiceVoicesVoiceUidPutAsync(
             string voiceUid,
 
             global::Gradium.VoiceUpdate request,
@@ -78,7 +78,7 @@ namespace Gradium
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Gradium.ApiException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Gradium.AutoSDKHttpResponse<global::Gradium.VoiceResponse>> UpdateVoiceVoicesVoiceUidPutAsResponseAsync(
+        public async global::System.Threading.Tasks.Task<global::Gradium.AutoSDKHttpResponse<global::Gradium.APIVoiceResponse>> UpdateVoiceVoicesVoiceUidPutAsResponseAsync(
             string voiceUid,
 
             global::Gradium.VoiceUpdate request,
@@ -405,9 +405,9 @@ namespace Gradium
                                 {
                                     __response.EnsureSuccessStatusCode();
 
-                                    var __value = global::Gradium.VoiceResponse.FromJson(__content, JsonSerializerContext) ??
+                                    var __value = global::Gradium.APIVoiceResponse.FromJson(__content, JsonSerializerContext) ??
                                         throw new global::System.InvalidOperationException($"Response deserialization failed for \"{__content}\" ");
-                                    return new global::Gradium.AutoSDKHttpResponse<global::Gradium.VoiceResponse>(
+                                    return new global::Gradium.AutoSDKHttpResponse<global::Gradium.APIVoiceResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Gradium.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -437,9 +437,9 @@ namespace Gradium
                 #endif
                                     ).ConfigureAwait(false);
 
-                                    var __value = await global::Gradium.VoiceResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
+                                    var __value = await global::Gradium.APIVoiceResponse.FromJsonStreamAsync(__content, JsonSerializerContext).ConfigureAwait(false) ??
                                         throw new global::System.InvalidOperationException("Response deserialization failed.");
-                                    return new global::Gradium.AutoSDKHttpResponse<global::Gradium.VoiceResponse>(
+                                    return new global::Gradium.AutoSDKHttpResponse<global::Gradium.APIVoiceResponse>(
                                         statusCode: __response.StatusCode,
                                         headers: global::Gradium.AutoSDKHttpResponse.CreateHeaders(__response),
                                         requestUri: __response.RequestMessage?.RequestUri,
@@ -493,7 +493,7 @@ namespace Gradium
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
-        public async global::System.Threading.Tasks.Task<global::Gradium.VoiceResponse> UpdateVoiceVoicesVoiceUidPutAsync(
+        public async global::System.Threading.Tasks.Task<global::Gradium.APIVoiceResponse> UpdateVoiceVoicesVoiceUidPutAsync(
             string voiceUid,
             string? name = default,
             string? description = default,

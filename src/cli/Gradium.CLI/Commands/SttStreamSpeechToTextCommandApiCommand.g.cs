@@ -281,7 +281,8 @@ When errors occur, the server sends an error message as JSON before closing the 
 ```
 
 **Common Error Codes:**
-- `1008`: Policy Violation (e.g., invalid API key, missing setup message, invalid audio format)
+- `1002`: Protocol error (e.g., missing setup message)
+- `1008`: Policy Violation (e.g., invalid API key)
 - `1011`: Internal Server Error (unexpected server-side error)
 
 ---

@@ -10,7 +10,7 @@ internal static partial class SttPostSpeechToTextCommandApiCommand
     private static Option<global::Gradium.PostSpeechToTextContentType?> ContentType { get; } = new(
         name: @"--content-type")
     {
-        Description = @"Format of the audio in the request body. Defaults to audio/wav when omitted.",
+        Description = @"Format of the audio in the request body. Required unless input_format is set.",
     };
 
     private static Option<string?> Model { get; } = new(
@@ -93,7 +93,7 @@ The input audio format is selected from the `Content-Type` header:
 
 | Content-Type | Audio Format |
 |--------------|--------------|
-| `audio/wav` (default if header is missing) | WAV (PCM data, 16/24/32-bit) |
+| `audio/wav` | WAV (PCM data, 16/24/32-bit) |
 | `audio/pcm` | Raw PCM, 24 kHz, 16-bit signed little-endian, mono |
 | `audio/ogg` or `audio/opus` | Ogg-wrapped Opus |
 
@@ -134,21 +134,12 @@ is a separate JSON object. Possible message types:
 - `stop_s` (float): End time of the previous `text` segment in seconds.
 - `stream_id` (integer): Stream identifier.
 
-### `error` — server-side error
-
-```json
-{""type"": ""error"", ""message"": ""Error description""}
-```
-
-If the transcription pipeline fails, the server emits an `error` message and
-stops the stream.
-
 ---
 
 ## Reading the Stream
 
 The response is streamed: read the body line-by-line and parse each line as
-JSON. The body closes when transcription is complete.
+JSON. A final `end_of_stream` message confirms that transcription is complete.
 
 ```python
 import json
@@ -169,14 +160,18 @@ with requests.post(
 ) as resp:
     resp.raise_for_status()
     transcript = []
+    completed = False
     for line in resp.iter_lines(decode_unicode=True):
         if not line:
             continue
         msg = json.loads(line)
         if msg[""type""] == ""text"":
             transcript.append(msg[""text""])
-        elif msg[""type""] == ""error"":
-            raise RuntimeError(msg[""message""])
+        elif msg[""type""] == ""end_of_stream"":
+            completed = True
+            break
+    if not completed:
+        raise RuntimeError(""Transcription stream ended before end_of_stream"")
 print("" "".join(transcript))
 ```
 
@@ -185,30 +180,12 @@ print("" "".join(transcript))
 ## Error Handling
 
 If the request fails before the response stream has started, the server
-responds with `HTTP 500` and a plain-text body. Two body shapes occur:
+responds with a 4xx or 5xx status and a JSON body `{""detail"": ""&lt;reason&gt;""}`.
+For example, a revoked or expired API key returns `HTTP 401` with
+`{""detail"": ""API key is revoked or expired""}`.
 
-- **Upstream errors** (with a numeric code) such as authentication
-  failures or worker-level rejections:
-
-  ```
-  error from server &lt;code&gt;: &lt;reason&gt;
-  ```
-
-  For example, a revoked or expired API key returns
-  `error from server 1008: API key is revoked or expired`.
-
-- **Proxy-level rejections** (e.g. unsupported `Content-Type`, malformed
-  request body) come back as raw error strings without the `error from
-  server` prefix:
-
-  ```
-  unsupported content type for SST 'audio/mpeg'
-  ```
-
-In both cases the body is plain text (not JSON). Errors that occur
-after the NDJSON stream has started are surfaced as
-`{""type"": ""error"", ""message"": ""...""}` lines within the stream rather
-than as a different HTTP status.
+Errors that occur after the NDJSON stream has started end the stream
+early, without a final `end_of_stream` message.
 
 ---
 
