@@ -30,6 +30,7 @@ namespace Gradium
             ref int? skip,
             ref int? limit,
             ref bool? includeCatalog,
+            ref string? language,
             ref string? locale,
             ref string? gender,
             ref string? useCase,
@@ -40,6 +41,7 @@ namespace Gradium
             int? skip,
             int? limit,
             bool? includeCatalog,
+            string? language,
             string? locale,
             string? gender,
             string? useCase,
@@ -66,6 +68,7 @@ namespace Gradium
         /// <param name="includeCatalog">
         /// Default Value: false
         /// </param>
+        /// <param name="language"></param>
         /// <param name="locale"></param>
         /// <param name="gender"></param>
         /// <param name="useCase"></param>
@@ -77,6 +80,7 @@ namespace Gradium
             int? skip = default,
             int? limit = default,
             bool? includeCatalog = default,
+            string? language = default,
             string? locale = default,
             string? gender = default,
             string? useCase = default,
@@ -88,6 +92,7 @@ namespace Gradium
                 skip: skip,
                 limit: limit,
                 includeCatalog: includeCatalog,
+                language: language,
                 locale: locale,
                 gender: gender,
                 useCase: useCase,
@@ -111,6 +116,7 @@ namespace Gradium
         /// <param name="includeCatalog">
         /// Default Value: false
         /// </param>
+        /// <param name="language"></param>
         /// <param name="locale"></param>
         /// <param name="gender"></param>
         /// <param name="useCase"></param>
@@ -122,6 +128,7 @@ namespace Gradium
             int? skip = default,
             int? limit = default,
             bool? includeCatalog = default,
+            string? language = default,
             string? locale = default,
             string? gender = default,
             string? useCase = default,
@@ -136,6 +143,7 @@ namespace Gradium
                 skip: ref skip,
                 limit: ref limit,
                 includeCatalog: ref includeCatalog,
+                language: ref language,
                 locale: ref locale,
                 gender: ref gender,
                 useCase: ref useCase,
@@ -171,6 +179,7 @@ namespace Gradium
                                 .AddOptionalParameter("skip", skip?.ToString())
                                 .AddOptionalParameter("limit", limit?.ToString())
                                 .AddOptionalParameter("include_catalog", includeCatalog?.ToString().ToLowerInvariant())
+                                .AddOptionalParameter("language", language)
                                 .AddOptionalParameter("locale", locale)
                                 .AddOptionalParameter("gender", gender)
                                 .AddOptionalParameter("use_case", useCase)
@@ -219,6 +228,7 @@ namespace Gradium
                     skip: skip,
                     limit: limit,
                     includeCatalog: includeCatalog,
+                    language: language,
                     locale: locale,
                     gender: gender,
                     useCase: useCase,

@@ -17,6 +17,7 @@ namespace Gradium
         /// <param name="includeCatalog">
         /// Default Value: false
         /// </param>
+        /// <param name="language"></param>
         /// <param name="locale"></param>
         /// <param name="gender"></param>
         /// <param name="useCase"></param>
@@ -28,6 +29,7 @@ namespace Gradium
             int? skip = default,
             int? limit = default,
             bool? includeCatalog = default,
+            string? language = default,
             string? locale = default,
             string? gender = default,
             string? useCase = default,
@@ -47,6 +49,7 @@ namespace Gradium
         /// <param name="includeCatalog">
         /// Default Value: false
         /// </param>
+        /// <param name="language"></param>
         /// <param name="locale"></param>
         /// <param name="gender"></param>
         /// <param name="useCase"></param>
@@ -58,6 +61,7 @@ namespace Gradium
             int? skip = default,
             int? limit = default,
             bool? includeCatalog = default,
+            string? language = default,
             string? locale = default,
             string? gender = default,
             string? useCase = default,
