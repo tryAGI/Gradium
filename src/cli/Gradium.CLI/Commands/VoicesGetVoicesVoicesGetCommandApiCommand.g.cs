@@ -23,6 +23,12 @@ internal static partial class VoicesGetVoicesVoicesGetCommandApiCommand
         name: @"--include-catalog",
         description: @"Also return Gradium catalog voices. Your organization's own voices come first, then catalog voices by `rank`, lowest first, unranked last.");
 
+    private static Option<string?> Language { get; } = new(
+        name: @"--language")
+    {
+        Description = @"Only voices of this language, in every accent, e.g. `es` for Spanish from Spain, Mexico and elsewhere. Use `locale` for a single accent.",
+    };
+
     private static Option<string?> Locale { get; } = new(
         name: @"--locale")
     {
@@ -76,6 +82,7 @@ List voices for the authenticated organization.");
                         command.Options.Add(Skip);
                         command.Options.Add(Limit);
                         command.Options.Add(IncludeCatalog);
+                        command.Options.Add(Language);
                         command.Options.Add(Locale);
                         command.Options.Add(Gender);
                         command.Options.Add(UseCase);
@@ -88,6 +95,7 @@ List voices for the authenticated organization.");
                         var skip = parseResult.GetValue(Skip);
                         var limit = parseResult.GetValue(Limit);
                         var includeCatalog = parseResult.GetValue(IncludeCatalog);
+                        var language = parseResult.GetValue(Language);
                         var locale = parseResult.GetValue(Locale);
                         var gender = parseResult.GetValue(Gender);
                         var useCase = parseResult.GetValue(UseCase);
@@ -99,6 +107,7 @@ List voices for the authenticated organization.");
                                     skip: skip,
                                     limit: limit,
                                     includeCatalog: includeCatalog,
+                                    language: language,
                                     locale: locale,
                                     gender: gender,
                                     useCase: useCase,
